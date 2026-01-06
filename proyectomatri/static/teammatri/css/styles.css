@@ -11027,3 +11027,21 @@ p {
 .address strong {
   font-size: 1.2rem;
 }
+/* Custom overrides */
+body {
+  background: #f8fafc;
+  color: #222;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.card-img-top {
+  height: 160px;
+  object-fit: cover;
+}
+
+.card .text-truncate {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}(paste aquí exactamente el CSS indicado)
