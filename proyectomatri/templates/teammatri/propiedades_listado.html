@@ -1,1 +1,50 @@
 ﻿(paste aquí exactamente el contenido indicado para propiedades_listado.html)
+$list = @'
+{% extends "teammatri/base.html" %}
+{% load static %}
+{% block title %}Propiedades{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">Propiedades</h1>
+  <div>
+    <a href="{% url 'crear_propiedad' %}" class="btn btn-primary">
+      <i class="fa-solid fa-plus me-1"></i> Publicar propiedad
+    </a>
+  </div>
+</div>
+
+<div class="row g-4">
+  {% for propiedad in propiedades %}
+  <div class="col-sm-6 col-md-4 col-lg-3">
+    <div class="card h-100 shadow-sm">
+      <img src="{% static 'teammatri/assets/img/fondo.webp' %}" class="card-img-top" alt="imagen propiedad">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title mb-1">{{ propiedad.titulo }}</h5>
+        <p class="text-muted small mb-2">{{ propiedad.tipo }} • {{ propiedad.operacion }}</p>
+        <p class="mb-2 fw-semibold fs-5 text-primary">${{ propiedad.precio }}</p>
+        <p class="card-text text-truncate mb-3">{{ propiedad.descripcion|default_if_none:"Sin descripción" }}</p>
+        <div class="mt-auto d-flex justify-content-between align-items-center">
+          <a href="{% url 'propiedad_detalle' propiedad.id %}" class="btn btn-outline-primary btn-sm">Ver</a>
+          <div class="text-muted small">
+            <i class="fa-solid fa-bed me-1"></i> {{ propiedad.ambientes }}
+            <span class="ms-2"><i class="fa-solid fa-ruler-combined me-1"></i> {{ propiedad.metros_cuadrados }} m²</span>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer bg-transparent border-top-0">
+        {% if propiedad.publicada %}
+          <span class="badge bg-success">Publicada</span>
+        {% else %}
+          <span class="badge bg-secondary">Borrador</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+    <p>No hay propiedades para mostrar.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+'@
+Set-Content -Path proyectomatri\templates\teammatri\propiedades_listado.html -Value $list -Encoding UTF8
