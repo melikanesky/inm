@@ -31,14 +31,18 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'teammatri',
+    "jazzmin",
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "teammatri",
 ]
+JAZZMIN_SETTINGS = {
+    "welcome_sign": "Bienvenido al Teammatri",
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -49,6 +53,8 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+
 
 ROOT_URLCONF = 'proyectomatri.urls'
 
@@ -107,7 +113,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'es-ar'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Argentina/Buenos_Aires'
 
 USE_I18N = True
 
@@ -120,5 +126,89 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
-    BASE_DIR / "proyectomatri" / "static",
+    BASE_DIR / "static",
 ]
+JAZZMIN_SETTINGS = {
+    # Branding
+    "site_title": "Teammatri Admin",
+    "site_header": "Teammatri Inmobiliaria",
+    "site_brand": "Teammatri",
+    "welcome_sign": "Panel de administración - Inmobiliaria",
+    "copyright": "Teammatri",
+    
+
+    # Top menu links
+    "topmenu_links": [
+        {"name": "Sitio", "url": "/", "new_window": False},
+        {"model": "auth.user"},
+        {"app": "teammatri"},
+    ],
+
+    # User avatar (opcional)
+    # "user_avatar": None,
+
+    # Side Menu
+    "show_sidebar": True,
+    "navigation_expanded": True,
+
+    # Icons (FontAwesome)
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.group": "fas fa-users",
+
+        "teammatri.agente": "fas fa-user-tie",
+        "teammatri.cliente": "fas fa-user",
+        "teammatri.propiedad": "fas fa-house",
+    },
+
+    # Order / grouping apps & models in sidebar
+    "order_with_respect_to": [
+        "teammatri",
+        "teammatri.propiedad",
+        "teammatri.agente",
+        "teammatri.cliente",
+        "auth",
+        "auth.user",
+        "auth.group",
+    ],
+
+    # Custom links in the sidebar (opcional)
+    "custom_links": {
+        "teammatri": [
+            {
+                "name": "Cargar propiedad",
+                "url": "admin:teammatri_propiedad_add",
+                "icon": "fas fa-plus",
+                "permissions": ["teammatri.add_propiedad"],
+            },
+        ]
+    },
+
+    # UI tweaks
+    "related_modal_active": True,  # abre FK en modal
+    "show_ui_builder": True,       # te deja probar cambios visuales
+}
+
+JAZZMIN_UI_TWEAKS = {
+    "theme": "flatly",  # probá: flatly, cerulean, litera, lumen, sandstone, simplex, united, yeti
+    "dark_mode_theme": "darkly",
+    "navbar_small_text": False,
+    "footer_small_text": True,
+    "body_small_text": False,
+    "brand_small_text": False,
+
+    "brand_colour": "navbar-primary",
+    "accent": "accent-primary",
+    "navbar": "navbar-dark navbar-primary",
+    "no_navbar_border": True,
+
+    "sidebar": "sidebar-dark-primary",
+    "sidebar_nav_small_text": False,
+    "sidebar_disable_expand": False,
+
+    "control_sidebar_slide": True,
+    "control_sidebar_dark": True,
+
+    "actions_sticky_top": True,
+}

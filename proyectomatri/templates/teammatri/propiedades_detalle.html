@@ -1,20 +1,23 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>Detalle propiedad</title>
-</head>
-<body>
-  <h1>{{ propiedad.titulo }}</h1>
+{% extends "teammatri/base.html" %}
 
-  <p>Tipo: {{ propiedad.tipo }}</p>
-  <p>Operación: {{ propiedad.operacion }}</p>
-  <p>Precio: ${{ propiedad.precio }}</p>
-  <p>Dirección: {{ propiedad.direccion }}</p>
-  <p>Ambientes: {{ propiedad.ambientes }}</p>
-  <p>Metros cuadrados: {{ propiedad.metros_cuadrados }}</p>
-  <p>{{ propiedad.descripcion }}</p>
+{% block title %}Detalle propiedad{% endblock %}
 
-  <a href="/propiedades/">Volver al listado</a>
-</body>
-</html>
+{% block content %}
+<section class="page-section">
+  <div class="container">
+
+    <h1>{{ propiedad.titulo }}</h1>
+
+    <p>Tipo: {{ propiedad.tipo }}</p>
+    <p>Operación: {{ propiedad.operacion }}</p>
+    <p>Precio: ${{ propiedad.precio }}</p>
+    <p>Dirección: {{ propiedad.direccion }}</p>
+    <p>Ambientes: {{ propiedad.ambientes }}</p>
+    <p>Metros cuadrados: {{ propiedad.metros_cuadrados }}</p>
+    <p>{{ propiedad.descripcion }}</p>
+
+    <a class="btn btn-secondary" href="{% url 'propiedades_lista' %}">Volver al listado</a>
+
+  </div>
+</section>
+{% endblock %}

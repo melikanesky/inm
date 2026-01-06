@@ -11044,4 +11044,10 @@ body {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}(paste aquí exactamente el CSS indicado)
+}
+
+.hero-home {
+    background-image: url("../assets/img/fondo.webp");
+    background-size: cover;
+    background-position: center;
+}
