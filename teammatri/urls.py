@@ -1,13 +1,21 @@
 from django.urls import path
-from .views import inicio, listado_propiedades, detalle_propiedad, contacto, crear_propiedad
-
+from . import views
 
 urlpatterns = [
-    path("", inicio, name="inicio"),
-    path("propiedades/", listado_propiedades, name="propiedades_lista"),
-    path("propiedad/<int:id>/", detalle_propiedad, name="propiedad_detalle"),
-    path("contacto/", contacto, name="contacto"),
-    path("propiedad/nueva/", crear_propiedad, name="crear_propiedad"),
+    path("", views.inicio, name="inicio"),
 
+    path("propiedades/", views.listado_propiedades, name="propiedades_lista"),
+    path("propiedades/<int:id>/", views.detalle_propiedad, name="propiedad_detalle"),
+
+    path("crear/", views.crear_propiedad, name="crear_propiedad"),
+    path("api/propiedad/nueva/", views.crear_propiedad_api, name="crear_propiedad_api"),
+    path("contacto/", views.contacto, name="contacto"),
+
+    path("login/", views.login_view, name="login"),
+    path("logout/", views.logout_view, name="logout"),
+    path("registro/", views.registro_view, name="registro"),
+    path("propiedades/<int:id>/reservar/", views.reservar_visita, name="reservar_visita"),
+path("mis-visitas/", views.mis_visitas, name="mis_visitas"),
+path("visitas/<int:id>/cancelar/", views.cancelar_visita, name="cancelar_visita"),
 
 ]

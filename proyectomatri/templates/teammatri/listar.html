@@ -1,0 +1,14 @@
+{% extends "teammatri/base.html" %}
+{% load static %}
+
+{% block title %}Listado{% endblock %}
+
+{% block main %}
+  <h1>Listado</h1>
+
+  {% for curso in cursos %}
+    <p>Nombre: {{ curso.nombre }} | Camada: {{ curso.camada }}</p>
+  {% empty %}
+    <p>No hay cursos cargados.</p>
+  {% endfor %}
+{% endblock %}

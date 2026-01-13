@@ -1,0 +1,32 @@
+{% extends "teammatri/base.html" %}
+{% block title %}Mis visitas{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">Mis visitas</h2>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-success">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+<div class="list-group">
+  {% for v in visitas %}
+    <div class="list-group-item">
+      <div class="d-flex justify-content-between">
+        <div>
+          <div class="fw-bold">{{ v.propiedad.titulo }}</div>
+          <div class="text-muted">{{ v.fecha }} — {{ v.hora|time:"H:i" }} — {{ v.get_tipo_display }}</div>
+          <div class="small">Estado: {{ v.get_estado_display }}</div>
+        </div>
+
+        {% if v.estado != "CANCELADA" %}
+          <a class="btn btn-outline-danger btn-sm" href="{% url 'cancelar_visita' v.id %}">Cancelar</a>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <div class="text-muted">Todavía no tenés visitas.</div>
+  {% endfor %}
+</div>
+{% endblock %}

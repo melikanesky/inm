@@ -17,6 +17,37 @@
     <p>{{ propiedad.descripcion }}</p>
 
     <a class="btn btn-secondary" href="{% url 'propiedades_lista' %}">Volver al listado</a>
+<div class="card mt-4">
+  <div class="card-body">
+    <h5 class="card-title">Consultar por esta propiedad</h5>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      {% for field in form %}
+        <div class="mb-3">
+          {{ field.label_tag }}
+          {{ field }}
+          <div class="text-danger">{{ field.errors }}</div>
+        </div>
+      {% endfor %}
+
+      <div class="mb-3">
+        <label class="form-label">Mensaje</label>
+        <textarea name="mensaje" class="form-control" rows="3" placeholder="Contanos qué necesitás..."></textarea>
+      </div>
+<a class="btn btn-primary" href="{% url 'reservar_visita' propiedad.id %}">Agendar visita</a>
+
+      <button class="btn btn-primary" type="submit">Enviar consulta</button>
+    </form>
+  </div>
+</div>
 
   </div>
 </section>

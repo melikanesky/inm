@@ -4,25 +4,15 @@
 {% block title %}Nueva Propiedad{% endblock %}
 
 {% block content %}
-<section class="page-section">
-  <div class="container">
-    <h2>Cargar nueva propiedad</h2>
+<h2>Crear propiedad</h2>
 
-    {% if form.errors %}
-      <div class="alert alert-danger" role="alert">
-        Revisá los campos marcados.
-      </div>
-    {% endif %}
+<form action="" method="post">
+  {% csrf_token %}
 
-    <form method="post" novalidate="false">
-      {% csrf_token %}
+  <table>
+    {{ form.as_table }}
+  </table>
 
-      {{ form.as_p }}
-
-      <button class="btn btn-primary" type="submit">
-        Guardar propiedad
-      </button>
-    </form>
-  </div>
-</section>
+  <input type="submit" value="Guardar">
+</form>
 {% endblock %}
